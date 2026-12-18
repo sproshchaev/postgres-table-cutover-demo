@@ -1,0 +1,20 @@
+name: Check
+on: [push]
+permissions:
+  contents: read
+jobs:
+  cutover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: ./run.sh
+      - name: Reject a changed expectation
+        run: |
+          echo 'unexpected line' >> expected.txt
+          set +e
+          ./run.sh > negative.log 2>&1
+          status=$?
+          set -e
+          test "$status" -eq 1
+          grep -Fx -- '-unexpected line' negative.log

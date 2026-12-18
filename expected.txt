@@ -1,0 +1,7 @@
+PASS: initial copy
+PASS: logical WAL enabled without publisher restart
+PASS: writes blocked on subscriber before cutover
+PASS: late write rejected on publisher
+PASS: delayed apply blocks cutover
+PASS: control row and table contents match
+PASS: new identity continues above publisher sequence

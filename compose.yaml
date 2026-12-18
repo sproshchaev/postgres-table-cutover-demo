@@ -1,0 +1,10 @@
+services:
+  publisher:
+    image: postgres:19.0-bookworm
+    command: ["postgres", "-c", "wal_level=replica"]
+    environment:
+      POSTGRES_PASSWORD: lab-only
+  subscriber:
+    image: postgres:19.0-bookworm
+    environment:
+      POSTGRES_PASSWORD: lab-only
